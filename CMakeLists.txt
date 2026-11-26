@@ -11,6 +11,7 @@ endif()
 
 find_package(BZip2 REQUIRED)
 find_package(Boost QUIET)
+find_package(OpenSSL QUIET)
 
 add_subdirectory(test)
 add_subdirectory(rng-assessor)
@@ -27,11 +28,14 @@ else()
     message(STATUS "Boost nicht gefunden - pfeil-und-bogen wird nicht gebaut")
 endif()
 
-# randcam/ ist noch nicht auf CMake migriert: es nutzt die alte OpenCV-1.x-C-API
-# (IplImage, CvCapture, cv.h/highgui.h), die in aktuellen OpenCV-Versionen nicht
-# mehr existiert. Eine CMake-Anbindung allein wuerde hier nicht reichen - das
-# Modul muesste zunaechst auf die moderne cv::Mat/cv::VideoCapture-API
-# portiert werden.
+# randcam/ nutzt OpenCV (Kamerazugriff) und OpenSSL (SHA-256 in Masher.*);
+# ohne beide Abhaengigkeiten wird es beim Konfigurieren uebersprungen.
+find_package(OpenCV QUIET)
+if(OpenCV_FOUND AND OpenSSL_FOUND)
+    add_subdirectory(randcam)
+else()
+    message(STATUS "OpenCV und/oder OpenSSL nicht gefunden - randcam wird nicht gebaut")
+endif()
 
 # rng-analyzer links against TestU01, which the submodule builds itself via
 # its own autotools setup (see README) rather than through this CMake

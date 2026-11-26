@@ -2,6 +2,8 @@
 // All rights reserved.
 
 #include <cstdlib>
+#include <cstdint>
+#include <climits>
 #include <ctime>
 #include <string>
 #include <cstring>
@@ -15,14 +17,10 @@
 
 #include <sys/types.h>
 
-#ifdef _WIN32
-#include <cv.h>
-#include <highgui.h>
-#define HAVE_OPENCV_GUI 1
-#else
-#include <opencv/cv.h>
-#include <opencv/highgui.h>
-#endif
+#include <opencv2/core.hpp>
+#include <opencv2/imgproc.hpp>
+#include <opencv2/videoio.hpp>
+#include <opencv2/highgui.hpp>
 
 #include <getopt.h>
 
@@ -73,7 +71,7 @@ char outputVideoFilename[100];
 char outputRawFilename[100];
 bool grabVideo = false;
 int hashesPerFrame = DefaultHashesPerFrame;
-int64 maxByteCount = LLONG_MAX;
+int64_t maxByteCount = LLONG_MAX;
 int preferredWidth = DefaultWidth;
 int preferredHeight = DefaultHeight;
 int preferredFPS = DefaultFPS;
@@ -143,7 +141,7 @@ int main(int argc, char* argv[])
             break;
         case SELECT_MAXMBYTECOUNT:
             if (optarg != NULL)
-                maxByteCount = (int64) atoi(optarg) * 1048576LL;
+                maxByteCount = (int64_t) atoi(optarg) * 1048576LL;
             break;
         case SELECT_ALPHA:
             alpha = atof(optarg);
@@ -188,21 +186,19 @@ int main(int argc, char* argv[])
         strftime(outputFilename, 99, "%Y%m%d-%H%M%S-randcam.dat", t);
     }
 
-#ifdef HAVE_OPENCV_GUI
-    cvInitSystem(argc, argv);
-    cvNamedWindow(WindowName, CV_WINDOW_AUTOSIZE);
-#endif
+    cv::namedWindow(WindowName, cv::WINDOW_AUTOSIZE);
 
     if (!quiet)
         std::cout << "Initialisierung der Webcam " << camNum << " .. " << std::flush;
 
-    CvCapture* capture = cvCaptureFromCAM(camNum);
-    cvSetCaptureProperty(capture, CV_CAP_PROP_FRAME_WIDTH, preferredWidth);
-    cvSetCaptureProperty(capture, CV_CAP_PROP_FRAME_HEIGHT, preferredHeight);
-    cvSetCaptureProperty(capture, CV_CAP_PROP_FPS, preferredFPS);
-    if(!cvGrabFrame(capture))
+    cv::VideoCapture capture(camNum);
+    capture.set(cv::CAP_PROP_FRAME_WIDTH, preferredWidth);
+    capture.set(cv::CAP_PROP_FRAME_HEIGHT, preferredHeight);
+    capture.set(cv::CAP_PROP_FPS, preferredFPS);
+    cv::Mat probe;
+    if (!capture.isOpened() || !capture.read(probe))
     {
-        std::cerr << "FEHLER: Einlesen von Bildern nicht m�glich. Keine Kamera angeschlossen?" << std::endl;
+        std::cerr << "FEHLER: Einlesen von Bildern nicht möglich. Keine Kamera angeschlossen?" << std::endl;
         exit(EXIT_FAILURE);
     }
 
@@ -211,7 +207,7 @@ int main(int argc, char* argv[])
                                       : (std::ios::binary | std::ios::out)));
     if (!fs.is_open() || fs.fail())
     {
-        std::cerr << "FEHLER: �ffnen der Zufallszahlendatei '" << outputFilename << "' fehlgeschlagen." << std::endl;
+        std::cerr << "FEHLER: Öffnen der Zufallszahlendatei '" << outputFilename << "' fehlgeschlagen." << std::endl;
         exit(EXIT_FAILURE);
     }
 
@@ -223,40 +219,37 @@ int main(int argc, char* argv[])
                                      : (std::ios::binary | std::ios::out)));
         if (!raw.is_open() || raw.fail())
         {
-            std::cerr << "FEHLER: �ffnen der Rohdatendatei '" << outputRawFilename << "' fehlgeschlagen." << std::endl;
+            std::cerr << "FEHLER: Öffnen der Rohdatendatei '" << outputRawFilename << "' fehlgeschlagen." << std::endl;
             exit(EXIT_FAILURE);
         }
     }
 
-    int64 frameCount = 0;
-    int64 byteCount = fs.tellp();
+    int64_t frameCount = 0;
+    int64_t byteCount = (int64_t) fs.tellp();
 
-    IplImage* img1 = cvQueryFrame(capture);
-    int width = img1->width;
-    int height = img1->height;
-    int step = img1->widthStep;
-    int depth = img1->depth;
-    int channels = img1->nChannels;
-    size_t imgSize = step * height;
-    IplImage* img2 = cvCloneImage(img1);
+    cv::Mat img1 = probe;
+    int width = img1.cols;
+    int height = img1.rows;
+    size_t imgSize = img1.step[0] * (size_t) height;
+    cv::Mat img2 = img1.clone();
     if (!quiet)
     {
         std::cout << std::endl
                   << "Breite         : " << width << std::endl
-                  << "H�he           : " << height << std::endl
-                  << "Bits pro Pixel : " << depth << std::endl
-                  << "Kan�le         : " << channels << std::endl 
+                  << "Höhe           : " << height << std::endl
+                  << "Bits pro Kanal : " << (img1.elemSize1() * 8) << std::endl
+                  << "Kanäle         : " << img1.channels() << std::endl
                   << std::endl;
-        std::cout << (doAppend? "Anh�ngen" : "Schreiben") << " der Zufallsbytes " << (doAppend? "an" : "in") << " Datei '" << outputFilename << "'."
+        std::cout << (doAppend? "Anhängen" : "Schreiben") << " der Zufallsbytes " << (doAppend? "an" : "in") << " Datei '" << outputFilename << "'."
                   << std::endl;
     }
 
-    CvVideoWriter* vw = NULL;
+    cv::VideoWriter vw;
     if (grabVideo)
     {
         strftime(outputVideoFilename, 99, "%Y%m%d-%H%M%S-randcam.avi", t);
-        vw = cvCreateVideoWriter(outputVideoFilename, CV_FOURCC('D', 'I', 'V', 'X'), 16.67, cvSize(width, height), 1);
-        if (vw != NULL)
+        vw.open(outputVideoFilename, cv::VideoWriter::fourcc('D', 'I', 'V', 'X'), 16.67, cv::Size(width, height), true);
+        if (vw.isOpened())
             std::cout << "Schreiben des Videos in '" << outputVideoFilename << "'." << std::endl;
         else
             std::cout << "ACHTUNG: Erzeugen des Video-Writers fehlgeschlagen." << std::endl;
@@ -265,12 +258,12 @@ int main(int argc, char* argv[])
     if (!quiet)
         std::cout << std::endl;
 
-    IplImage* img = cvCreateImage(cvSize(width, height), depth, channels);
-    Masher masher((const unsigned char*) img->imageData, imgSize);
+    cv::Mat img(height, width, img1.type());
+    Masher masher(img.data, imgSize);
 
-    int64 ticks0 = cvGetTickCount();
-    int64 ticks = ticks0;
-    for (int key = -1; (key != 'q') && (byteCount < maxByteCount); key = cvWaitKey(20))
+    int64_t ticks0 = cv::getTickCount();
+    const double tickFrequency = cv::getTickFrequency();
+    for (int key = -1; (key != 'q') && (byteCount < maxByteCount); key = cv::waitKey(20))
     {
         switch (key)
         {
@@ -289,21 +282,21 @@ int main(int argc, char* argv[])
         default:
             break;
         }
-        img1 = cvQueryFrame(capture);
+        if (!capture.read(img1))
+            break;
         ++frameCount;
-        ticks = cvGetTickCount() - ticks;
 
-        cvSub(img2, img1, img);
+        cv::subtract(img2, img1, img);
 
         if (raw.is_open())
-            raw.write(img->imageData, imgSize);
-        if (vw != NULL)
-            cvWriteFrame(vw, img);
+            raw.write(reinterpret_cast<const char*>(img.data), imgSize);
+        if (vw.isOpened())
+            vw.write(img);
 
-        double ent = entropy((const unsigned char*) img->imageData, imgSize);
+        double ent = entropy(img.data, imgSize);
         if (adaptive)
             hashesPerFrame = (int) sqrt(alpha * ent * imgSize / Masher::HashSize);
-        if (hashesPerFrame > 0) 
+        if (hashesPerFrame > 0)
         {
             size_t rem = hashesPerFrame % 6;
             if (rem != 1 && rem != 5)
@@ -316,24 +309,22 @@ int main(int argc, char* argv[])
         switch (whichImage)
         {
         case IMAGE_DIFFERENCE:
-            cvAddS(img, cvScalar(gain, gain, gain), img); // Helligkeit anheben
+            cv::add(img, cv::Scalar(gain, gain, gain), img); // Helligkeit anheben
             break;
         default:
-            cvCopy(img1, img);
+            img1.copyTo(img);
             break;
         }
 
-#ifdef HAVE_OPENCV_GUI
-        cvShowImage(WindowName, img);
-#endif
+        cv::imshow(WindowName, img);
 
-        if (!quiet) 
+        if (!quiet)
         {
-            int64 ticks0stop = cvGetTickCount() - ticks0;
+            double elapsedSeconds = (double) (cv::getTickCount() - ticks0) / tickFrequency;
             std::cout
                 << "Total: "
                 << std::dec << std::setprecision(3) << std::setfill(' ') << std::right
-                << std::setw(5) << (frameCount * 1e6 * cvGetTickFrequency() / ticks0stop) << " fps "
+                << std::setw(5) << (elapsedSeconds > 0.0 ? frameCount / elapsedSeconds : 0.0) << " fps "
                 << std::setw(11) << byteCount << " Bytes ("
                 << std::setw(3) << (100 * byteCount / maxByteCount) << "%) "
                 << std::setw(10) << std::setprecision(7) << ent << " "
@@ -341,24 +332,20 @@ int main(int argc, char* argv[])
                 << std::flush
                 << "\r";
         }
-        cvCopy(img1, img2);
-        ticks = cvGetTickCount();
+        img1.copyTo(img2);
     }
     fs.close();
 
+    double totalSeconds = (double) (cv::getTickCount() - ticks0) / tickFrequency;
     std::cout << std::endl << std::endl
-        << "Laufzeit: " << std::setprecision(4) << (1e-6 * (double) (ticks - ticks0) / cvGetTickFrequency()) << " Sekunden"
+        << "Laufzeit: " << std::setprecision(4) << totalSeconds << " Sekunden"
         << std::endl
-        << "Datenrate: " << std::setprecision(4) << (1e6 * (double) byteCount / ((double) (ticks - ticks0) / cvGetTickFrequency()) / 1024) << " KByte/s"
+        << "Datenrate: " << std::setprecision(4) << ((double) byteCount / totalSeconds / 1024) << " KByte/s"
         << std::endl;
 
     if (!quiet)
         std::cout << std::endl;
     if (raw.is_open())
         raw.close();
-    if (vw != NULL)
-        cvReleaseVideoWriter(&vw);
-    if (capture != NULL) 
-        cvReleaseCapture(&capture);
     return EXIT_SUCCESS;
 }

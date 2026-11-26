@@ -76,15 +76,14 @@ und nicht durch einen lokalen Patch gelöst.
 
 Das Projekt ist von Autotools auf CMake umgestellt worden; die alten
 `configure.ac`/`Makefile.am`/`aclocal.m4`-Dateien sind entfernt. Auf CMake
-portiert sind inzwischen `rng-assessor/` (inkl. des dafür nötigen
-Hilfsmoduls `test/`), `rng-analyzer/`, `gen/`+`rng/` (`ct-rng`), `lotto/`,
-`bin2asc/`, `bin2bits/`, `chisqtable/` und `pfeil-und-bogen/` (nur mit
-Boost). Einzig `randcam/` hat aktuell **keinen funktionierenden Build**:
-Es nutzt die alte OpenCV-1.x-C-API (`IplImage`, `CvCapture`,
+portiert sind inzwischen alle Module: `rng-assessor/` (inkl. des dafür
+nötigen Hilfsmoduls `test/`), `rng-analyzer/`, `gen/`+`rng/` (`ct-rng`),
+`lotto/`, `bin2asc/`, `bin2bits/`, `chisqtable/`, `pfeil-und-bogen/` (nur
+mit Boost) und `randcam/` (nur mit OpenCV und OpenSSL). `randcam/` nutzte
+ursprünglich die alte OpenCV-1.x-C-API (`IplImage`, `CvCapture`,
 `cv.h`/`highgui.h`), die in aktuellen OpenCV-Versionen (4.x/5.x) ersatzlos
-entfernt wurde. Eine CMake-Anbindung allein reicht hier nicht – das Modul
-müsste zunächst auf die moderne `cv::Mat`/`cv::VideoCapture`-API portiert
-werden. Die alte VS2008-Solution und sämtlicher
+entfernt wurde; das Modul wurde dafür auf die moderne
+`cv::Mat`/`cv::VideoCapture`-API portiert. Die alte VS2008-Solution und sämtlicher
 sonstige Windows-only-Code (`pthreads-win32`, `compat-win32.*`, der tote
 `benchmark.*`-Baustein in `rng-assessor/` etc.) wurden entfernt; das
 Projekt zielt inzwischen nur noch auf Linux/macOS. Die ehemalige
@@ -98,7 +97,7 @@ weitere tote Windows-only-Zweige in `rng.cpp` zum Vorschein (`--gen-crypt-win32`
 über `CryptGenRandom`, ein nur unter `_WIN32`+`_MSC_VER` erreichbarer
 TPM-Pfad über `HAVE_TPM`) – auch diese wurden ersatzlos entfernt.
 
-### CMake (aktuell alles außer `randcam/`)
+### CMake (alle Module)
 
 Voraussetzungen: CMake ≥ 3.16, ein C++17-Compiler, `libbz2` (für
 `rng-assessor`s Kompressions-Test), `libgmp` (für den Blum-Blum-Shub-Generator
@@ -107,7 +106,9 @@ NIST-Monobit-Test in `rng-assessor` sowie für `rng --gen-boost-mt19937`;
 ohne Boost werden diese Teile übersprungen) und optional OpenSSL (für
 `rng --gen-openssl`; ohne OpenSSL wird dieser Generator ausgeblendet).
 `pfeil-und-bogen/` (nutzt `Boost::Math`) wird nur gebaut, wenn Boost
-gefunden wurde.
+gefunden wurde. `randcam/` (Kamerazugriff via OpenCV, SHA-256-Hashing via
+OpenSSL) wird nur gebaut, wenn beide Abhängigkeiten gefunden werden;
+fehlt eine davon, wird es beim Konfigurieren übersprungen.
 
 `rng-analyzer` wird nur gebaut, wenn das TestU01-Submodule bereits wie oben
 beschrieben selbst gebaut wurde (CMake sucht dessen generierte Header und

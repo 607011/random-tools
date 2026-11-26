@@ -1,28 +1,27 @@
 // Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
 // All rights reserved.
 
-
+#include <array>
 #include <cmath>
-#include <cstdlib>
+#include <cstddef>
 
-double entropy(const unsigned char* ran, const size_t sz)
-{
-#ifndef M_LOG2E
-    const double M_LOG2E = 1.44269504088896340736;
-#endif
-    const size_t hop = 1;
-    const size_t RANGE = 256;
-    size_t histo[RANGE];
-    for (size_t i = 0; i < RANGE; ++i) 
-        histo[i] = 0;
-    for (size_t i = 0; i < sz; i += hop)
-        ++histo[ran[i]];
-    double p[RANGE];
-    for (size_t i = 0; i < RANGE; ++i)
-        p[i] = (double) histo[i] / sz;
-    double ent = 0.0;
-    for (size_t i = 0; i < RANGE; ++i)
-        if (p[i] > 0.0)
-            ent += p[i] * M_LOG2E * log(1.0 / p[i]);
-    return .125 * ent;
+double entropy(const unsigned char *data, const std::size_t size) {
+  if (size == 0)
+    return 0.0;
+
+  std::array<std::size_t, 256> histogram{};
+  for (std::size_t i = 0; i < size; ++i) {
+    ++histogram[data[i]];
+  }
+
+  double entropy_bits = 0.0;
+  for (const std::size_t count : histogram) {
+    if (count == 0)
+      continue;
+    const double probability =
+        static_cast<double>(count) / static_cast<double>(size);
+    entropy_bits -= probability * std::log2(probability);
+  }
+
+  return entropy_bits / 8.0;
 }
