@@ -7,6 +7,7 @@
 #define __THREADPOOL_MUTEX_H_
 
 #include <pthread.h>
+#include <cerrno>
 
 
 class Mutex {
@@ -20,10 +21,11 @@ public:
 
     inline ~Mutex()
     {
-        int rc = EBUSY;
+        int rc = tryLock();
         while (rc == EBUSY)
             rc = tryLock();
-        pthread_mutex_unlock(&mtx);
+        if (rc == 0)
+            pthread_mutex_unlock(&mtx);
         pthread_mutex_destroy(&mtx);
     }
 

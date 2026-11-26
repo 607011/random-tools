@@ -27,6 +27,8 @@ ThreadPool::ThreadPool(int maxThreads)
 ThreadPool::~ThreadPool()
 {
 	waitForTerminated();
+	for (WorkerThreadList::iterator i = pool.begin(); i != pool.end(); ++i)
+		delete *i;
 	pool.clear();
     jobs.clear();
 }
@@ -60,7 +62,7 @@ void ThreadPool::quitAll(void)
 void ThreadPool::cancel(void)
 {
     MutexLocker locker(&jobMutex);
-	canceled = (jobs.size() == 0);
+	canceled = (jobs.size() > 0);
 	jobs.clear();
 }
 
@@ -105,6 +107,7 @@ void ThreadPool::eraseThread(WorkerThreadList::iterator i)
 {
 	(*i)->terminate();
 	(*i)->wait();
+	delete *i;
 	pool.erase(i);
 }
 

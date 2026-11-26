@@ -15,7 +15,7 @@ Masher::Masher(const unsigned char* src, const size_t sz)
 {
     _Src = const_cast<unsigned char*>(src);
     _Sz = sz;
-    _MaxRngSize = _MAX(_Sz / sizeof(unsigned char) / 4, _Sz / HashSize);
+    _MaxRngSize = _MAX(_MAX(_Sz / sizeof(unsigned char) / 4, _Sz / HashSize), HashSize);
     _Rng = new unsigned char[_MaxRngSize];
     _Dst = new unsigned char[_Sz];
     memset(buffer, 0, HashSize);
@@ -31,7 +31,12 @@ Masher::~Masher()
 
 void Masher::mash(const size_t nWays)
 {
+    const size_t maxNways = _MaxRngSize / HashSize;
     _Nways = (nWays > 0)? nWays : 1;
+    if (_Nways > maxNways)
+        _Nways = maxNways;
+    if (_Nways == 0)
+        _Nways = 1;
     _RngSize = HashSize * _Nways;
     _PartSize = _Sz / _Nways;
     size_t k = 0;

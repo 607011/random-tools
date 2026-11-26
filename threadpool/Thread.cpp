@@ -15,11 +15,6 @@
 
 Thread::Thread(void) : finished(false), running(false), terminated(false)
 {
-    pthread_attr_t attr;
-    pthread_attr_init(&attr);
-    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
-    pthread_create(&id, &attr, _start, this);
-    pthread_attr_destroy(&attr);
 }
 
 
@@ -47,6 +42,10 @@ void Thread::start(void)
         finished = false;
         terminated = false;
         mutex.unlock();
+        // Joinable (default) thread, created only once the derived
+        // object is fully constructed: wait() below relies on being
+        // able to pthread_join() this thread.
+        pthread_create(&id, NULL, _start, this);
     }
 }
 

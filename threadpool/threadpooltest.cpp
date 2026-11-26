@@ -34,7 +34,7 @@ private:
 int main(int argc, char* argv[])
 {
     int poolSize = ThreadPool::DefaultThreadCount;
-    if (argc > 2)
+    if (argc > 1)
         poolSize = atoi(argv[1]);
     ThreadPool pool(poolSize);
 
