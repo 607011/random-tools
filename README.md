@@ -127,5 +127,5 @@ cmake --build build -j
 
 ## Lizenz
 
-Siehe [LICENSE.txt](LICENSE.txt). Die eingebundene Fremdbibliothek
+Siehe [LICENSE](LICENSE). Die eingebundene Fremdbibliothek
 `TestU01` steht unter ihrer eigenen Lizenz (siehe das `TestU01`-Submodule).
