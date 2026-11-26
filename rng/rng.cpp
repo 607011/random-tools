@@ -36,14 +36,6 @@
 #include <openssl/rand.h>
 #endif
 
-#ifdef _WIN32
-#include <windows.h>
-#include <wincrypt.h>
-#if _MSC_VER >= 1500
-#define HAVE_TPM
-#endif
-#endif
-
 enum _gen_types {
     GEN_SYSTEM_RAND = 0x10000000,
     GEN_MT19937,
@@ -77,16 +69,10 @@ enum _gen_types {
 #endif
     GEN_KNUTH,
     GEN_CIRCULAR,
-#ifdef _WIN32
-    GEN_CRYPT_WIN32,
-#endif
 #ifdef HAVE_LIBSSL
     GEN_OPENSSL,
 #endif
-    GEN_FILE,
-#ifdef HAVE_TPM
-    GEN_TPM
-#endif
+    GEN_FILE
 };
 
 enum _long_options {
@@ -127,17 +113,11 @@ static struct option long_options[] = {
 #ifdef HAVE_BOOST
     { "gen-boost-mt19937",    no_argument, 0, GEN_BOOST_MT19937 },
 #endif
-#ifdef _WIN32
-    { "gen-crypt-win32",      no_argument, 0, GEN_CRYPT_WIN32 },
-#endif
 #ifdef HAVE_PADLOCK
     { "gen-padlock",          no_argument, 0, GEN_PADLOCK },
 #endif
 #ifdef HAVE_LIBSSL
     { "gen-openssl",          no_argument, 0, GEN_OPENSSL },
-#endif
-#ifdef HAVE_TPM
-    { "gen-tpm",              no_argument, 0, GEN_TPM },
 #endif
     { "gen-knuth",            no_argument, 0, GEN_KNUTH },
     { "gen-file",       required_argument, 0, GEN_FILE },
@@ -231,12 +211,6 @@ static void usage(void)
         << "  --gen-circular" << std::endl
 #ifdef HAVE_LIBSSL
         << "  --gen-openssl" << std::endl
-#endif
-#ifdef _WIN32
-        << "  --gen-crypt-win32" << std::endl
-#endif
-#ifdef HAVE_TPM
-        << "  --gen-tpm" << std::endl
 #endif
         << std::endl;
 }
@@ -452,13 +426,6 @@ int main(int argc, char* argv[])
         exit(EXIT_FAILURE);
     }
 
-
-
-#ifdef _WIN32
-    LARGE_INTEGER freq, t0;
-    QueryPerformanceFrequency(&freq);
-    QueryPerformanceCounter(&t0);
-#endif
     switch (generator)
     {
     case GEN_SYSTEM_RAND:
@@ -678,62 +645,6 @@ int main(int argc, char* argv[])
         }
         break;
 #endif
-#ifdef _WIN32
-    case GEN_CRYPT_WIN32:
-        std::cout << "CryptGenRandom (Win32) .. " << std::flush;
-        {
-            HCRYPTPROV hCryptProv;
-            bool CryptGenWin32 = false;
-            if (CryptAcquireContext(&hCryptProv, NULL, NULL, PROV_RSA_FULL, 0) != 0)
-            {
-                DWORD dwErr = GetLastError();
-                if (dwErr == NTE_BAD_KEYSET)
-                {
-                    if (CryptAcquireContext(&hCryptProv, NULL, NULL, PROV_RSA_FULL, CRYPT_NEWKEYSET) == 0)
-                    {
-                        std::cerr << "CryptAcquireContext() fehlgeschlagen: Erzeugen des Schlüsselcontainers misslungen." << std::endl;
-                        exit(EXIT_FAILURE);
-                    }
-                }
-                else if (dwErr != 0)
-                {
-                    std::cerr << "CryptAcquireContext() fehlgeschlagen: Kryptographie-Handle konnte nicht bezogen werden. (0x" << std::setfill('0') << std::setw(8) << std::hex << dwErr<< ")" << std::endl;
-                    exit(EXIT_FAILURE);
-                }
-            }
-            else
-            {
-                DWORD err = GetLastError();
-                std::cerr << "CryptAcquireContext() fehlgeschlagen (0x" << std::setfill('0') << std::setw(8) << std::hex << err << ")" << std::endl;
-                exit(EXIT_FAILURE);
-            }
-            for (count = 0; count < N; ++count)
-            {
-                updateProcess();
-                CryptGenRandom(hCryptProv, chunkSize, rngBuf);
-                if (fs.is_open())
-                    fs.write((char*) rngBuf, chunkSize);
-            }
-            if (!CryptReleaseContext(hCryptProv, 0)) {
-                std::cerr << "CryptReleaseContext() fehlgeschlagen: Kryptographie-Handle konnte nicht freigegeben werden." << std::endl;
-            }
-        }
-        break;
-#endif
-#ifdef HAVE_TPM
-    case GEN_TPM:
-        std::cout << "Trusted Platform Module .. " << std::flush;
-        {
-            for (count = 0; count < N; ++count)
-            {
-                updateProcess();
-                RAND_bytes(rngBuf, chunkSize);
-                if (fs.is_open())
-                    fs.write((char*) rngBuf, chunkSize);
-            }
-        }
-        break;
-#endif
 #ifdef HAVE_LIBSSL
     case GEN_OPENSSL:
         std::cout << "OpenSSL .. " << std::flush;
@@ -770,13 +681,6 @@ int main(int argc, char* argv[])
         break;
     }
 
-#ifdef _WIN32
-    LARGE_INTEGER t;
-    QueryPerformanceCounter(&t);
-    t.QuadPart = t.QuadPart - t0.QuadPart;
-    std::cout << std::endl << std::endl
-        << (N / ((double) t.QuadPart / (double) freq.QuadPart)) << " KByte/s" << std::endl;
-#endif
     if (!quiet)
         std::cout << std::endl;
     fs.close();

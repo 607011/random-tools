@@ -28,11 +28,14 @@ eine dedizierte CSPRNG-Bibliothek verwenden.
 | `test/`            | Header mit den statistischen Testformeln, die `rng-assessor` nutzt |
 
 Fremdbibliotheken (nicht Teil dieses Projekts, siehe deren eigene
-Lizenzen): `TestU01` (Git-Submodule, siehe unten), `getopt`. `bzip2-1.0.5`
-und `pthreads-win32` waren früher ebenfalls vendort; Ersteres nutzt
-inzwischen die System-`libbz2`, Letzteres wurde überflüssig, nachdem die
-ehemalige `threadpool/`-Bibliothek (die einzige Nutzerin) komplett entfernt
-wurde, da kein anderes Modul sie tatsächlich einband.
+Lizenzen): `TestU01` (Git-Submodule, siehe unten). `bzip2-1.0.5` und
+`pthreads-win32` waren früher ebenfalls vendort; Ersteres nutzt inzwischen
+die System-`libbz2`, Letzteres wurde überflüssig, nachdem die ehemalige
+`threadpool/`-Bibliothek (die einzige Nutzerin) komplett entfernt wurde, da
+kein anderes Modul sie tatsächlich einband. Das vendorte `getopt/` wurde
+ebenfalls entfernt: Alle Tools includen `<getopt.h>` (Winkelklammern), nicht
+die vendorte Version – auf Linux/macOS stellt bereits die libc eine
+kompatible `getopt_long()`-Implementierung bereit.
 
 ## Installation
 
@@ -72,11 +75,16 @@ unveränderten Code im Submodule handelt, wird das über das Compiler-Flag
 und nicht durch einen lokalen Patch gelöst.
 
 Das Projekt ist von Autotools auf CMake umgestellt worden; die alten
-`configure.ac`/`Makefile.am`/`aclocal.m4`-Dateien sind entfernt. Bisher sind
-`rng-assessor/` (inkl. des dafür nötigen Hilfsmoduls `test/`) und
-`rng-analyzer/` auf CMake portiert – der Rest (`gen/`, `rng/`, `lotto/`,
-`randcam/`, …) hat aktuell **keinen funktionierenden Build**, bis er
-ebenfalls nach CMake migriert ist. Die alte VS2008-Solution und sämtlicher
+`configure.ac`/`Makefile.am`/`aclocal.m4`-Dateien sind entfernt. Auf CMake
+portiert sind inzwischen `rng-assessor/` (inkl. des dafür nötigen
+Hilfsmoduls `test/`), `rng-analyzer/`, `gen/`+`rng/` (`ct-rng`), `lotto/`,
+`bin2asc/`, `bin2bits/`, `chisqtable/` und `pfeil-und-bogen/` (nur mit
+Boost). Einzig `randcam/` hat aktuell **keinen funktionierenden Build**:
+Es nutzt die alte OpenCV-1.x-C-API (`IplImage`, `CvCapture`,
+`cv.h`/`highgui.h`), die in aktuellen OpenCV-Versionen (4.x/5.x) ersatzlos
+entfernt wurde. Eine CMake-Anbindung allein reicht hier nicht – das Modul
+müsste zunächst auf die moderne `cv::Mat`/`cv::VideoCapture`-API portiert
+werden. Die alte VS2008-Solution und sämtlicher
 sonstige Windows-only-Code (`pthreads-win32`, `compat-win32.*`, der tote
 `benchmark.*`-Baustein in `rng-assessor/` etc.) wurden entfernt; das
 Projekt zielt inzwischen nur noch auf Linux/macOS. Die ehemalige
@@ -85,14 +93,21 @@ komplett entfernt, da sie von keinem anderen Modul tatsächlich genutzt wurde.
 Gleiches gilt für `timer/`: Die darüber angebotene Zeitmessung war über das
 `TESTTIMING`-Makro abgeschaltet und wurde nirgends aktiviert – statt sie zu
 modernisieren, wurde sie inklusive der toten `#ifdef TESTTIMING`-Stellen in
-`rng-assessor/` ersatzlos entfernt.
+`rng-assessor/` ersatzlos entfernt. Bei der CMake-Migration von `rng/` kamen
+weitere tote Windows-only-Zweige in `rng.cpp` zum Vorschein (`--gen-crypt-win32`
+über `CryptGenRandom`, ein nur unter `_WIN32`+`_MSC_VER` erreichbarer
+TPM-Pfad über `HAVE_TPM`) – auch diese wurden ersatzlos entfernt.
 
-### CMake (aktuell `rng-assessor/`, `rng-analyzer/`)
+### CMake (aktuell alles außer `randcam/`)
 
 Voraussetzungen: CMake ≥ 3.16, ein C++17-Compiler, `libbz2` (für
-`rng-assessor`s Kompressions-Test), optional Boost (für den
-NIST-Monobit-Test in `rng-assessor`; ohne Boost wird dieser Teiltest
-übersprungen).
+`rng-assessor`s Kompressions-Test), `libgmp` (für den Blum-Blum-Shub-Generator
+in `gen/`, den `rng` und `lotto` nutzen), optional Boost (für den
+NIST-Monobit-Test in `rng-assessor` sowie für `rng --gen-boost-mt19937`;
+ohne Boost werden diese Teile übersprungen) und optional OpenSSL (für
+`rng --gen-openssl`; ohne OpenSSL wird dieser Generator ausgeblendet).
+`pfeil-und-bogen/` (nutzt `Boost::Math`) wird nur gebaut, wenn Boost
+gefunden wurde.
 
 `rng-analyzer` wird nur gebaut, wenn das TestU01-Submodule bereits wie oben
 beschrieben selbst gebaut wurde (CMake sucht dessen generierte Header und
@@ -106,11 +121,11 @@ cmake -S . -B build
 cmake --build build -j
 ./build/rng-assessor/rng-assessor <Zufallszahlendatei>
 ./build/rng-analyzer/rng-analyzer --fips140-2 --no-plot <Zufallszahlendatei>
+./build/rng/rng --gen-mt19937 -n 20 -o zufallszahlen.bin
+./build/lotto/lotto -n 5
 ```
 
 ## Lizenz
 
 Siehe [LICENSE.txt](LICENSE.txt). Die eingebundene Fremdbibliothek
-`TestU01` sowie das vendorte `getopt` stehen unter ihren jeweils
-eigenen Lizenzen (siehe das `TestU01`-Submodule bzw. die entsprechenden
-Unterverzeichnisse).
+`TestU01` steht unter ihrer eigenen Lizenz (siehe das `TestU01`-Submodule).

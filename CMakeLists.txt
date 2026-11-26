@@ -12,10 +12,26 @@ endif()
 find_package(BZip2 REQUIRED)
 find_package(Boost QUIET)
 
-# Migrated to CMake so far; the rest of the tree (gen/, rng/, randcam/, ...)
-# has no build system yet and will be moved over module by module.
 add_subdirectory(test)
 add_subdirectory(rng-assessor)
+add_subdirectory(gen)
+add_subdirectory(rng)
+add_subdirectory(lotto)
+add_subdirectory(bin2asc)
+add_subdirectory(bin2bits)
+add_subdirectory(chisqtable)
+
+if(Boost_FOUND)
+    add_subdirectory(pfeil-und-bogen)
+else()
+    message(STATUS "Boost nicht gefunden - pfeil-und-bogen wird nicht gebaut")
+endif()
+
+# randcam/ ist noch nicht auf CMake migriert: es nutzt die alte OpenCV-1.x-C-API
+# (IplImage, CvCapture, cv.h/highgui.h), die in aktuellen OpenCV-Versionen nicht
+# mehr existiert. Eine CMake-Anbindung allein wuerde hier nicht reichen - das
+# Modul muesste zunaechst auf die moderne cv::Mat/cv::VideoCapture-API
+# portiert werden.
 
 # rng-analyzer links against TestU01, which the submodule builds itself via
 # its own autotools setup (see README) rather than through this CMake
