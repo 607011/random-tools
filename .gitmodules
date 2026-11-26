@@ -1,0 +1,3 @@
+[submodule "TestU01"]
+	path = TestU01
+	url = https://github.com/umontreal-simul/TestU01-2009.git

@@ -1,6 +1,5 @@
-// $Id: couponcollector.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __COUPONCOLLECTOR_H_
 #define __COUPONCOLLECTOR_H_

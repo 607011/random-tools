@@ -1,6 +1,5 @@
-// $Id: poker-knuth.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __POKERKNUTH_H_
 #define __POKERKNUTH_H_
@@ -16,10 +15,10 @@
 
 namespace randomtools {
     
-    /// Poker-Test à la Knuth.
+    /// Poker-Test ï¿½ la Knuth.
     /// @param ran Array mit Zufallszahlen
-    /// @param _min kleinstmöglicher Zufallswert
-    /// @param _max größtmöglicher Zufallswert
+    /// @param _min kleinstmï¿½glicher Zufallswert
+    /// @param _max grï¿½ï¿½tmï¿½glicher Zufallswert
     /// @return p-Wert des Chi-Quadrat-Anpassungstests
     template <typename VariateType>
     double poker_test_knuth(const std::vector<VariateType>& ran, const VariateType _min, const VariateType _max)

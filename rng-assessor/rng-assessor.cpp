@@ -1,14 +1,7 @@
-// $Id$
-// Copyright (c) 2008-2009 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
-
-#ifdef _WIN32
-#include "../config-win32.h"
-#endif
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #include <iostream>
-#include <iomanip>
-#include <fstream>
 
 #include <getopt.h>
 
@@ -49,7 +42,6 @@ variate_t r_max;
 long r_range;
 int r_bits;
 RNGArray r;
-bool timeIt = true;
 double alpha = 0.01;
 
 

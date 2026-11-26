@@ -1,6 +1,5 @@
-// $Id: poker.h,v 845ec36a3b5b 2009/02/05 14:46:01 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __POKER_H_
 #define __POKER_H_

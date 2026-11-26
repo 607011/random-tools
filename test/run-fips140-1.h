@@ -1,6 +1,5 @@
-// $Id: run-fips140-1.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __RUN_FIPS140_1_H_
 #define __RUN_FIPS140_1_H_
@@ -63,11 +62,11 @@ namespace randomtools {
     /// - On the sample of 20,000 bits, the test is passed if there are NO long runs.
     /// @see http://csrc.nist.gov/publications/fips/fips1401.htm
     /// @param ran [in] Zufallszahlenfolge
-    /// @param _min [in] kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max [in] größtmöglicher Wert in der Zufallszahlenfolge
-    /// @param runCount [out] Histogramm: Anzahl der Läufe einer bestimmten Länge
-    /// @param longestRun0 [out] längster Run aus Nullen
-    /// @param longestRun1 [out] längster Run aus Einsen
+    /// @param _min [in] kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max [in] grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param runCount [out] Histogramm: Anzahl der Lï¿½ufe einer bestimmten Lï¿½nge
+    /// @param longestRun0 [out] lï¿½ngster Run aus Nullen
+    /// @param longestRun1 [out] lï¿½ngster Run aus Einsen
     /// @return Anzahl der Tests, die bestanden wurden
     template <typename VariateType>
     size_t run_test_fips(const std::vector<VariateType>& ran, const VariateType _min, const VariateType _max, int& runCount, int& longestRun0, int& longestRun1)

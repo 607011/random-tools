@@ -1,6 +1,5 @@
-// $Id: run-above-below.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __RUNS_ABOVE_BELOW_H_
 #define __RUNS_ABOVE_BELOW_H_
@@ -14,10 +13,10 @@
 
 namespace randomtools {
 
-    /// Run-Test a la Knuth für Werte oberhalb des Medians.
+    /// Run-Test a la Knuth fï¿½r Werte oberhalb des Medians.
     /// @param ran Zufallszahlenfolge
-    /// @param _min kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max größtmöglicher Wert in der Zufallszahlenfolge
+    /// @param _min kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
     /// @return p-Wert des Chi-Quadrat-Anpassungstests
     template <typename VariateType>
     double run_above_test(std::vector<VariateType>& ran, VariateType _min, VariateType _max)
@@ -60,10 +59,10 @@ namespace randomtools {
     }
 
 
-    /// Run-Test à la Knuth für Werte unterhalb des Medians.
+    /// Run-Test ï¿½ la Knuth fï¿½r Werte unterhalb des Medians.
     /// @param ran Zufallszahlenfolge
-    /// @param _min kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max größtmöglicher Wert in der Zufallszahlenfolge
+    /// @param _min kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
     /// @return p-Wert des Chi-Quadrat-Anpassungstests
     template <typename VariateType>
     double run_below_test(std::vector<VariateType>& ran, VariateType _min, VariateType _max)

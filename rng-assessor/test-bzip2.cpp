@@ -1,6 +1,5 @@
-// $Id$
-// Copyright (c) 2009 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #include <iostream>
 #include <iomanip>
@@ -8,7 +7,7 @@
 
 #include "rng-assessor.h"
 #include "tests.h"
-#include "bzip2-1.0.5/bzlib.h"
+#include <bzlib.h>
 
 
 ////////////////////////////////////////////////////////////

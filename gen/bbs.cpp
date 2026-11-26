@@ -1,12 +1,7 @@
-// $Id$
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
-#ifdef _WIN32
-#define _CRT_RAND_S
 #include <cstdlib>
-#endif
-
 #include <ctime>
 #include <cstdio>
 #include <cassert>

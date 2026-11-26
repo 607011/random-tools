@@ -1,14 +1,11 @@
-// $Id$
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __RNGASSESSOR_TESTS_H_
 #define __RNGASSESSOR_TESTS_H_
 
 #include <cstdlib>
 #include <vector>
-
-#include "timer/timer.h"
 
 typedef unsigned char variate_t;
 typedef std::vector<variate_t> RNGArray;
@@ -19,10 +16,6 @@ extern long r_range;
 extern int r_bits;
 extern RNGArray r;
 extern double alpha;
-
-#ifdef TESTTIMING
-extern bool timeIt;
-#endif
 
 extern void test_frequencies(void);
 extern void test_runs(void);

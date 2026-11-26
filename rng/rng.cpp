@@ -4,13 +4,9 @@
 
 #define VERSION "1.0.3"
 
-#ifdef _WIN32
-#include "../config-win32.h"
-#else
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif //HAVE_CONFIG_H
-#endif
 
 #include <cstdlib>
 #include <ctime>

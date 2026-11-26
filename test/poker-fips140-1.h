@@ -1,6 +1,5 @@
-// $Id: poker-fips140-1.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008-2009 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __POKERFIPS1401_H_
 #define __POKERFIPS1401_H_
@@ -16,17 +15,17 @@
 
 namespace randomtools {
 
-    /// Poker Test à la FIPS 140-1.
+    /// Poker Test ï¿½ la FIPS 140-1.
     /// - Divide the 20000 bit stream into 5000 contiguous 4 bit segments.
     /// - Count and store the number of occurrences of each of the 16 possible 4 bit values.
     /// - Denote f(i) as the number of each 4 bit value i where 0 <= i <= 15.
-    /// - Evaluate the following: X = (16/5000)·[ sum{i=0}{15}(f(i)^2) ] - 5000
+    /// - Evaluate the following: X = (16/5000)ï¿½[ sum{i=0}{15}(f(i)^2) ] - 5000
     /// - The test is passed if 1.03 < X < 57.4
     /// @see http://csrc.nist.gov/publications/fips/fips1401.htm
     /// @param ran [in] Zufallszahlenfolge
-    /// @param _min [in] kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max [in] größtmöglicher Wert in der Zufallszahlenfolge
-    /// @param p [out] Histogramm: Anzahl der Läufer einer bestimmten Länge
+    /// @param _min [in] kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max [in] grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param p [out] Histogramm: Anzahl der Lï¿½ufer einer bestimmten Lï¿½nge
     /// @return Anzahl der Tests, die bestanden wurden
     template <typename VariateType>
     int poker_test_fips140_1(const std::vector<VariateType>& ran, const VariateType _min, const VariateType _max, int& testCount)

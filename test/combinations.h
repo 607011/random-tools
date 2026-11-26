@@ -1,6 +1,5 @@
-// $Id: combinations.h,v 6453a4c3269e 2009/02/25 13:55:36 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __COMBINATIONS_H_
 #define __COMBINATIONS_H_
@@ -29,15 +28,15 @@ namespace randomtools {
             reset();
         }
 
-        /// Abfrage, ob noch mehr Kombinationen verfügbar sind.
-        /// @return true, wenn noch mehr Kombinationen verfügbar sind.
+        /// Abfrage, ob noch mehr Kombinationen verfï¿½gbar sind.
+        /// @return true, wenn noch mehr Kombinationen verfï¿½gbar sind.
         inline bool hasMore(void) 
         {
             return _Left > 0;
         }
 
-        /// Nächste Kombination ermitteln.
-        /// @return nächste Kombination
+        /// Nï¿½chste Kombination ermitteln.
+        /// @return nï¿½chste Kombination
         std::vector<T> next(void)
         {
             std::vector<T> result;

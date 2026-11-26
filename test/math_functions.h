@@ -1,6 +1,5 @@
-// $Id: math_functions.h,v 6453a4c3269e 2009/02/25 13:55:36 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __MATHFUNCTIONS_H_
 #define __MATHFUNCTIONS_H_
@@ -24,10 +23,10 @@
 
 namespace randomtools {
 
-    /// Berechnen des Binomial-Koeffizienten (n über k).
+    /// Berechnen des Binomial-Koeffizienten (n ï¿½ber k).
     /// @param n
     /// @param k
-    /// @return Binomial-Koeffizient (n über k)
+    /// @return Binomial-Koeffizient (n ï¿½ber k)
     template <typename T>
     T choose(unsigned int n, unsigned int k)
     {
@@ -42,7 +41,7 @@ namespace randomtools {
     }
 
 
-    /// Berechnen der Fakultät.
+    /// Berechnen der Fakultï¿½t.
     /// @param n
     /// @return n!
     template <typename T>

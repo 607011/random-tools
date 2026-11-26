@@ -1,6 +1,5 @@
-// $Id: max-t.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __MAX_T_H_
 #define __MAX_T_H_
@@ -23,11 +22,11 @@ namespace randomtools {
         return res;
     }
 
-    /// Maximum-of-t-Test à la Knuth.
+    /// Maximum-of-t-Test ï¿½ la Knuth.
     /// @param ran Zufallszahlenfolge
     /// @param t t
-    /// @param _min kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max größtmöglicher Wert in der Zufallszahlenfolge
+    /// @param _min kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
     /// @return p-Wert des Chi-Quadrat-Anpassungstests
     template <typename VariateType>
     double max_t_test(const std::vector<VariateType>& ran, const int t, const VariateType _min, const VariateType _max)

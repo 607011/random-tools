@@ -1,12 +1,12 @@
-// $Id$
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>, Heise Zeitschriften Verlag.
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
+
 
 #ifndef __MASHER_H_
 #define __MASHER_H_
 
 #include <cstdlib>
-#include "md5/md5.h"
+#include <openssl/sha.h>
 
 class Masher {
 public:
@@ -16,7 +16,7 @@ public:
     inline const unsigned char* rng(void) const { return _Rng; }
     inline size_t size(void) const { return _RngSize; }
 
-    static const size_t HashSize = 16; // MD5 hash size (fixed)
+    static const size_t HashSize = SHA256_DIGEST_LENGTH; // SHA-256 hash size (fixed)
 
 private:
     void fold(const unsigned char* r);

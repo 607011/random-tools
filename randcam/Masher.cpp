@@ -1,6 +1,6 @@
-// $Id$
-// Copyright (c) 2008-2009 Oliver Lau <oliver@von-und-fuer-lau.de>, Heise Zeitschriften Verlag.
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
+
 
 #include "Masher.h"
 #include <cstring>
@@ -49,7 +49,7 @@ void Masher::mash(const size_t nWays)
         for (size_t j = 0; j < _PartSize; j += 20) 
             fold(buf + j);
         unsigned char* hash = _Rng + i * HashSize;
-        md5_buffer((const char*) buf, _PartSize, hash);
+        SHA256(buf, _PartSize, hash);
         for (size_t j = 0; j < HashSize; ++j)
             hash[j] ^= buffer[j];
     }

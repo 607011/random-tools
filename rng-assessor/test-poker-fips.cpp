@@ -1,6 +1,5 @@
-// $Id$
-// Copyright (c) 2008-2009 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #include "rng-assessor.h"
 #include "test/poker-fips140-1.h"

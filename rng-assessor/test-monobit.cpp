@@ -1,10 +1,5 @@
-// $Id$
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
-
-#ifdef _WIN32
-#include "../config-win32.h"
-#endif
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -53,9 +48,9 @@ void test_monobit(void)
         {
             double pctFailed = 100 * (float)notPassed / (float)counts;
             std::cout << "NICHT BESTANDEN. " << notPassed
-                      << " von " << counts << " Blöcken ("
+                      << " von " << counts << " Blï¿½cken ("
                       << std::setprecision(3) << pctFailed << "%)" << std::endl
-                      << "     " << ((notPassed == 1)? "enthält" : "enthalten")
+                      << "     " << ((notPassed == 1)? "enthï¿½lt" : "enthalten")
                       << " nicht die geforderte Anzahl Bits (9654..10346)";
         }
         std::cout << std::endl << std::endl;

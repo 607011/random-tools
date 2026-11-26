@@ -1,6 +1,5 @@
-// $Id: permutation.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __PERMUTATION_H_
 #define __PERMUTATION_H_
@@ -57,11 +56,11 @@ namespace randomtools {
     };
 
 
-    /// Permutation-Test à la Knuth.
+    /// Permutation-Test ï¿½ la Knuth.
     /// @param ran Zufallszahlenfolge
-    /// @param t über wie viel Elemente soll permutiert werden?
-    /// @param _min kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max größtmöglicher Wert in der Zufallszahlenfolge
+    /// @param t ï¿½ber wie viel Elemente soll permutiert werden?
+    /// @param _min kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
     /// @return p-Wert des Chi-Quadrat-Anpassungstests
     template <typename VariateType>
     double permutation_test(const std::vector<VariateType>& ran, const int t, const VariateType _min, const VariateType _max)

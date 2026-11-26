@@ -1,6 +1,5 @@
-// $Id: frequency.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __FREQUENCY_H_
 #define __FREQUENCY_H_
@@ -14,13 +13,13 @@
 
 namespace randomtools {
 
-    /// Frequency-Test à la Knuth.
-    /// Zufallszahlen in Intervalle aufteilen und Häufigkeiten zählen.
+    /// Frequency-Test ï¿½ la Knuth.
+    /// Zufallszahlen in Intervalle aufteilen und Hï¿½ufigkeiten zï¿½hlen.
     /// @param ran Array mit Zufallszahlen
-    /// @param _min kleinstmöglicher Zufallswert
-    /// @param _max größtmöglicher Zufallswert
+    /// @param _min kleinstmï¿½glicher Zufallswert
+    /// @param _max grï¿½ï¿½tmï¿½glicher Zufallswert
     /// @param num_buckets Anzahl der Kategorien, in die die Zufallszahlen unterteilt werden sollen
-    /// @return p-Wert des Chi-Quadrat-Tests der Häufigkeitsverteilung in den Kategorien
+    /// @return p-Wert des Chi-Quadrat-Tests der Hï¿½ufigkeitsverteilung in den Kategorien
     template <typename VariateType>
     double frequency_test(const std::vector<VariateType>& ran, const VariateType _min, const VariateType _max, const int num_buckets)
     {
@@ -41,12 +40,12 @@ namespace randomtools {
     }
 
 
-    /// Frequency-Test à la Knuth.
-    /// Zufallszahlen in Intervalle aufteilen und Häufigkeiten zählen.
+    /// Frequency-Test ï¿½ la Knuth.
+    /// Zufallszahlen in Intervalle aufteilen und Hï¿½ufigkeiten zï¿½hlen.
     /// @param ran Array mit Zufallszahlen
     /// @param rng Generator, aus dem die Zufallszahlen hervorgegangen sind
     /// @param num_buckets Anzahl der Kategorien, in die die Zufallszahlen unterteilt werden sollen
-    /// @return p-Wert des Chi-Quadrat-Tests der Häufigkeitsverteilung in den Kategorien
+    /// @return p-Wert des Chi-Quadrat-Tests der Hï¿½ufigkeitsverteilung in den Kategorien
     template <class Generator, typename VariateType>
     inline double frequency_test(const std::vector<VariateType>& ran, const EquiDistribution<Generator, VariateType>& rng, const int num_buckets)
     {

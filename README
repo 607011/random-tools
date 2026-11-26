@@ -1,0 +1,116 @@
+# randomtools
+
+Eine Sammlung von Kommandozeilenwerkzeugen rund um Zufallszahlen: erzeugen,
+aus unterschiedlichen Quellen gewinnen, statistisch prüfen und für Demo-
+und Lehrzwecke einsetzen. Entstanden 2008/2009 im Umfeld von c't (Heise
+Zeitschriften Verlag), Autor Oliver Lau.
+
+**Hinweis:** Diese Software wurde zu Lehr- und Demonstrationszwecken
+erstellt. Mehrere der enthaltenen Generatoren (LCG, MWC, Mersenne-Twister
+mit eigener, nicht standardkonformer Seed-Initialisierung etc.) sind
+bewusst didaktisch und **nicht** für sicherheitsrelevante Anwendungen
+geeignet. Für kryptographisch sichere Zufallszahlen in echten Projekten
+`/dev/urandom`, `openssl rand`, `std::random_device`/`getrandom()` oder
+eine dedizierte CSPRNG-Bibliothek verwenden.
+
+## Module
+
+| Verzeichnis       | Zweck |
+|--------------------|-------|
+| `gen/`, `rng/`     | `ct-rng` – Kommandozeilentool, das Zufallszahlen mit verschiedenen Generatoren erzeugt (Mersenne-Twister, LCG, MWC, Blum-Blum-Shub, Hardware-RNGs wie VIA PadLock) |
+| `rng-analyzer/`    | Bindet die erzeugten Daten an die [TestU01](http://simul.iro.umontreal.ca/testu01/tu01.html)-Testsuite an |
+| `rng-assessor/`    | `ct-rng-assessor` – eigene statistische Tests (Monobit, Chi-Quadrat, Autokorrelation, Poker, …) zur Qualitätsbewertung einer Zufallszahlenquelle |
+| `randcam/`         | Gewinnt Entropie aus dem Bildrauschen einer Webcam (OpenCV) |
+| `lotto/`           | Lottozahlen-Generator |
+| `pfeil-und-bogen/` | Simulation/Demo (Boost::Math) |
+| `bin2asc/`, `bin2bits/` | Hilfswerkzeuge zur Umwandlung binärer Zufallsdaten in Text-/Bit-Darstellung |
+| `chisqtable/`      | Gibt Schwellenwerte der Chi-Quadrat-Verteilung aus |
+| `test/`            | Header mit den statistischen Testformeln, die `rng-assessor` nutzt |
+
+Fremdbibliotheken (nicht Teil dieses Projekts, siehe deren eigene
+Lizenzen): `TestU01` (Git-Submodule, siehe unten), `getopt`. `bzip2-1.0.5`
+und `pthreads-win32` waren früher ebenfalls vendort; Ersteres nutzt
+inzwischen die System-`libbz2`, Letzteres wurde überflüssig, nachdem die
+ehemalige `threadpool/`-Bibliothek (die einzige Nutzerin) komplett entfernt
+wurde, da kein anderes Modul sie tatsächlich einband.
+
+## Installation
+
+### Submodule holen
+
+`TestU01` liegt als Git-Submodule vor und muss vor dem ersten Build
+geholt werden:
+
+```bash
+git submodule update --init --recursive
+```
+
+`rng-analyzer/` linkt gegen `libtestu01`/`libprobdist`/`libmylib` aus dem
+TestU01-Submodule. TestU01 generiert seine öffentlichen Header (`unif01.h`,
+`bbattery.h`, …) und diese drei Bibliotheken erst bei seinem eigenen Bau aus
+`.tex`-Quellen (Werkzeug `tcode`); dafür muss einmalig im Submodule selbst
+gebaut werden, bevor `rng-analyzer` per CMake konfiguriert werden kann:
+
+```bash
+cd TestU01
+autoreconf -fi   # falls configure fehlt
+CFLAGS="-std=gnu89 -g -O2" ./configure
+make
+cd ..
+```
+
+`autoreconf` meldet dabei etliche "obsolete macro"-Warnungen (z.B. zu
+`AC_CONFIG_HEADER`, `AC_PROG_LIBTOOL`) – das ist TestU01s eigene,
+unveränderte `configure.ac` und harmlos, kein Build-Fehler.
+
+Das `CFLAGS="-std=gnu89"` ist nötig, weil Teile von TestU01 (z.B.
+`uknuth.c`) Funktionen noch im alten K&R-Stil ohne Prototypen definieren.
+Das war unter C89 gültig, wird von aktuellen Clang-Versionen mit ihrem
+neueren Standard-Dialekt (gnu17/gnu23) aber nicht mehr akzeptiert und
+bricht mit Fehlern wie `error: unknown type name 'aa'` ab. Da es sich um
+unveränderten Code im Submodule handelt, wird das über das Compiler-Flag
+und nicht durch einen lokalen Patch gelöst.
+
+Das Projekt ist von Autotools auf CMake umgestellt worden; die alten
+`configure.ac`/`Makefile.am`/`aclocal.m4`-Dateien sind entfernt. Bisher sind
+`rng-assessor/` (inkl. des dafür nötigen Hilfsmoduls `test/`) und
+`rng-analyzer/` auf CMake portiert – der Rest (`gen/`, `rng/`, `lotto/`,
+`randcam/`, …) hat aktuell **keinen funktionierenden Build**, bis er
+ebenfalls nach CMake migriert ist. Die alte VS2008-Solution und sämtlicher
+sonstige Windows-only-Code (`pthreads-win32`, `compat-win32.*`, der tote
+`benchmark.*`-Baustein in `rng-assessor/` etc.) wurden entfernt; das
+Projekt zielt inzwischen nur noch auf Linux/macOS. Die ehemalige
+`threadpool/`-Bibliothek (std::thread-basierter Thread-Pool) wurde ebenfalls
+komplett entfernt, da sie von keinem anderen Modul tatsächlich genutzt wurde.
+Gleiches gilt für `timer/`: Die darüber angebotene Zeitmessung war über das
+`TESTTIMING`-Makro abgeschaltet und wurde nirgends aktiviert – statt sie zu
+modernisieren, wurde sie inklusive der toten `#ifdef TESTTIMING`-Stellen in
+`rng-assessor/` ersatzlos entfernt.
+
+### CMake (aktuell `rng-assessor/`, `rng-analyzer/`)
+
+Voraussetzungen: CMake ≥ 3.16, ein C++17-Compiler, `libbz2` (für
+`rng-assessor`s Kompressions-Test), optional Boost (für den
+NIST-Monobit-Test in `rng-assessor`; ohne Boost wird dieser Teiltest
+übersprungen).
+
+`rng-analyzer` wird nur gebaut, wenn das TestU01-Submodule bereits wie oben
+beschrieben selbst gebaut wurde (CMake sucht dessen generierte Header und
+die statischen Bibliotheken `libtestu01.a`/`libprobdist.a`/`libmylib.a` in
+`TestU01/*/.libs/`); fehlt das, wird `rng-analyzer` beim Konfigurieren
+übersprungen (Hinweis in der CMake-Ausgabe), der Rest des Builds läuft
+trotzdem durch.
+
+```bash
+cmake -S . -B build
+cmake --build build -j
+./build/rng-assessor/rng-assessor <Zufallszahlendatei>
+./build/rng-analyzer/rng-analyzer --fips140-2 --no-plot <Zufallszahlendatei>
+```
+
+## Lizenz
+
+Siehe [LICENSE.txt](LICENSE.txt). Die eingebundene Fremdbibliothek
+`TestU01` sowie das vendorte `getopt` stehen unter ihren jeweils
+eigenen Lizenzen (siehe das `TestU01`-Submodule bzw. die entsprechenden
+Unterverzeichnisse).

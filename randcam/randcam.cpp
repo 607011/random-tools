@@ -1,6 +1,5 @@
-// $Id$
-// Copyright (c) 2008-2009 Oliver Lau <oliver@von-und-fuer-lau.de>.
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #include <cstdlib>
 #include <ctime>
@@ -27,7 +26,6 @@
 
 #include <getopt.h>
 
-#include "md5/md5.h"
 #include "globals.h"
 #include "Masher.h"
 
@@ -204,7 +202,7 @@ int main(int argc, char* argv[])
     cvSetCaptureProperty(capture, CV_CAP_PROP_FPS, preferredFPS);
     if(!cvGrabFrame(capture))
     {
-        std::cerr << "FEHLER: Einlesen von Bildern nicht möglich. Keine Kamera angeschlossen?" << std::endl;
+        std::cerr << "FEHLER: Einlesen von Bildern nicht mï¿½glich. Keine Kamera angeschlossen?" << std::endl;
         exit(EXIT_FAILURE);
     }
 
@@ -213,7 +211,7 @@ int main(int argc, char* argv[])
                                       : (std::ios::binary | std::ios::out)));
     if (!fs.is_open() || fs.fail())
     {
-        std::cerr << "FEHLER: Öffnen der Zufallszahlendatei '" << outputFilename << "' fehlgeschlagen." << std::endl;
+        std::cerr << "FEHLER: ï¿½ffnen der Zufallszahlendatei '" << outputFilename << "' fehlgeschlagen." << std::endl;
         exit(EXIT_FAILURE);
     }
 
@@ -225,7 +223,7 @@ int main(int argc, char* argv[])
                                      : (std::ios::binary | std::ios::out)));
         if (!raw.is_open() || raw.fail())
         {
-            std::cerr << "FEHLER: Öffnen der Rohdatendatei '" << outputRawFilename << "' fehlgeschlagen." << std::endl;
+            std::cerr << "FEHLER: ï¿½ffnen der Rohdatendatei '" << outputRawFilename << "' fehlgeschlagen." << std::endl;
             exit(EXIT_FAILURE);
         }
     }
@@ -245,11 +243,11 @@ int main(int argc, char* argv[])
     {
         std::cout << std::endl
                   << "Breite         : " << width << std::endl
-                  << "Höhe           : " << height << std::endl
+                  << "Hï¿½he           : " << height << std::endl
                   << "Bits pro Pixel : " << depth << std::endl
-                  << "Kanäle         : " << channels << std::endl 
+                  << "Kanï¿½le         : " << channels << std::endl 
                   << std::endl;
-        std::cout << (doAppend? "Anhängen" : "Schreiben") << " der Zufallsbytes " << (doAppend? "an" : "in") << " Datei '" << outputFilename << "'."
+        std::cout << (doAppend? "Anhï¿½ngen" : "Schreiben") << " der Zufallsbytes " << (doAppend? "an" : "in") << " Datei '" << outputFilename << "'."
                   << std::endl;
     }
 

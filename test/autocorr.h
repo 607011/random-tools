@@ -1,6 +1,5 @@
-// $Id: autocorr.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2009 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __AUTOCORR_H_
 #define __AUTOCORR_H_
@@ -18,9 +17,9 @@ namespace randomtools {
 
     /// Autokorrelationstest nach AIS31/AIS20.
     /// @param ran Zufallszahlenfolge
-    /// @param _min kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max größtmöglicher Wert in der Zufallszahlenfolge
-    /// @param counts [out] Anzahl der durchgeführten Tests
+    /// @param _min kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param counts [out] Anzahl der durchgefï¿½hrten Tests
     /// @return Anzahl der bestandenen Tests
     template <typename VariateType>
     int autocorrelation_test(const std::vector<VariateType>& ran, size_t _min, size_t _max, int& testCount)

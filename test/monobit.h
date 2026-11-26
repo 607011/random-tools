@@ -1,13 +1,8 @@
-// $Id: monobit.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008-2009 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __MONOBIT_H_
 #define __MONOBIT_H_
-
-#ifdef _WIN32
-#include "../config-win32.h"
-#endif
 
 #include <cstdlib>
 #include <cassert>
@@ -125,8 +120,8 @@ namespace randomtools {
     /// - The test is passed if 9654 < X < 10346.
     /// @see http://csrc.nist.gov/publications/fips/fips1401.htm
     /// @param ran Zufallszahlenfolge
-    /// @param _min kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max größtmöglicher Wert in der Zufallszahlenfolge
+    /// @param _min kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
     /// @param [out] Histogramm
     /// @return Anzahl der bestandenen Tests
     template <typename VariateType>
@@ -173,8 +168,8 @@ namespace randomtools {
 #ifdef HAVE_BOOST
     /// Monobit-Test (NIST).
     /// @param ran Zufallszahlenfolge
-    /// @param _min kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max größtmöglicher Wert in der Zufallszahlenfolge
+    /// @param _min kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
     /// @return p-Wert
     template <typename VariateType>
     double monobit_test_nist(const std::vector<VariateType>& ran,

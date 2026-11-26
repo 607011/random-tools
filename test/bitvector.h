@@ -1,6 +1,5 @@
-// $Id: bitvector.h,v cc0b6b7ececb 2009/02/27 10:22:53 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __BITVECTOR_H_
 #define __BITVECTOR_H_

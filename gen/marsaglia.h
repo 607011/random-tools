@@ -1,7 +1,6 @@
-// $Id$
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
-// Portiert von http://www.agner.org/random/
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
+// Ported from http://www.agner.org/random/
 
 #ifndef __MULTIPLY_WITH_CARRY_H_
 #define __MULTIPLY_WITH_CARRY_H_

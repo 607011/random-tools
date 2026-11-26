@@ -1,6 +1,5 @@
-// $Id: gap.h,v af569101d24e 2009/02/25 15:00:20 oliver $
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
 #ifndef __GAP_H_
 #define __GAP_H_
@@ -13,13 +12,13 @@
 
 namespace randomtools {
 
-    /// Gap-Test à la Knuth.
+    /// Gap-Test ï¿½ la Knuth.
     /// @param ran Zufallszahlenfolge
     /// @param t
     /// @param alpha
     /// @param beta
-    /// @param _min kleinstmöglicher Wert in der Zufallszahlenfolge
-    /// @param _max größtmöglicher Wert in der Zufallszahlenfolge
+    /// @param _min kleinstmï¿½glicher Wert in der Zufallszahlenfolge
+    /// @param _max grï¿½ï¿½tmï¿½glicher Wert in der Zufallszahlenfolge
     /// @return p-Wert des Chi-Quadrat-Anpassungstests
     template <typename VariateType>
     double gap_test(const std::vector<VariateType>& ran, const size_t t, const VariateType alpha, const VariateType beta, const VariateType _min, const VariateType _max)

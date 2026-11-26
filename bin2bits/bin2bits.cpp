@@ -1,10 +1,7 @@
-// $Id$
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
 
-#include <string>
 #include <iostream>
-#include <iomanip>
 #include <fstream>
 
 int main(int argc, char* argv[])

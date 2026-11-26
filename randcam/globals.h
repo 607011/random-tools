@@ -1,6 +1,6 @@
-// $Id$
-// Copyright (c) 2008 Oliver Lau <oliver@von-und-fuer-lau.de>, Heise Zeitschriften Verlag.
-// Alle Rechte vorbehalten.
+// Copyright (c) Oliver Lau <ola@heise.de>, Heise Medien GmbH & Co. KG
+// All rights reserved.
+
 
 #ifndef __CT_RANDCAM_GLOBALS_H_
 #define __CT_RANDCAM_GLOBALS_H_

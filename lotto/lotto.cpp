@@ -2,14 +2,9 @@
 // Copyright (c) 2009 Oliver Lau <oliver@von-und-fuer-lau.de>
 // Alle Rechte vorbehalten.
 
-#ifdef _WIN32
-#include "../config-win32.h"
-#define _CRT_RAND_S
-#else
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif //HAVE_CONFIG_H
-#endif
 
 #define VERSION "1.0.0"
 
